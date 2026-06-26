@@ -43,9 +43,6 @@
           <sql>description</sql>
           <default_value/>
           <is_null_allowed>true</is_null_allowed>
-		  <dependencies>
-              <attribute id="name"/>
-           </dependencies>
         </field>
         <field id="access_token" xsi:type="AttributeEncryptedPassword">
           <sql>access_token</sql>
@@ -283,12 +280,7 @@
             <callback >ConnectURL</callback>
             <rank >0</rank>
           </event_listener>
-		  <event_listener id="EVENT_DB_COMPUTE_VALUES">
-            <event >EVENT_DB_COMPUTE_VALUES</event>
-            <callback >CollectData</callback>
-            <rank >1</rank>
-          </event_listener>
-        </event_listeners>
+	  </event_listeners>
       <presentation/>
     </class>
   </classes>

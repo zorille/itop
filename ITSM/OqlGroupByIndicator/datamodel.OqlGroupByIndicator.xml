@@ -477,4 +477,28 @@
 			</definition>
 		</menu>
 	</menus>
+	<user_rights>
+		<groups>
+			<group id="GRPOQLGroupByIndicator" _delta="define">
+				<classes>
+					<class id="OQLGroupByIndicator" />
+				</classes>
+			</group>
+		</groups>
+		<profiles>
+			<profile id="3" _delta="must_exist">
+				<groups _delta="merge">
+					<group id="GRPOQLGroupByIndicator" _delta="define">
+						<actions>
+							<action id="action:read">allow</action>
+							<action id="action:bulk read">allow</action>
+							<action id="action:write">allow</action>
+							<action id="action:bulk write">allow</action>
+							<action id="action:delete">allow</action>
+						</actions>
+					</group>
+				</groups>
+			</profile>
+		</profiles>
+	</user_rights>
 </itop_design>

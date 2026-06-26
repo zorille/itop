@@ -3,7 +3,7 @@
 	<extension_code>EnterpriseEVoViewInRack</extension_code>
 	<company>MonCTO</company>
 	<author><![CDATA[Vargas Damien]]></author>
-	<label><![CDATA[iTop to EVo Dataviz]]></label>
+	<label><![CDATA[iTop Rack to EVo Dataviz]]></label>
 	<description><![CDATA[Tab for showing EVo Dataviz related.]]></description>
 	<version>1.0.0</version>
 	<release_date>2026-06-03</release_date>

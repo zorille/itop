@@ -12,15 +12,12 @@ SetupWebPage::AddModule ( __FILE__, // Path to the current file, all other file 
 		//
 		'dependencies' => array (
 				'itop-config-mgmt/2.0.0',
-				'itop-virtualization-mgmt/2.0.0'
 		),
 		'mandatory' => false,
 		'visible' => true,
 		// Components
 		//
 		'datamodel' => array (
-				'model.Monitoring.php',
-				//'main.Monitoring.php'
 		),
 		'webservice' => array (),
 		'data.struct' => array (
@@ -38,6 +35,7 @@ SetupWebPage::AddModule ( __FILE__, // Path to the current file, all other file 
 		'settings' => array (
 			// Module specific settings go here, if any
 			'monitoring_url' => 'http://localhost/',
+			'host_url_param' => '#example-special-url-hostid=',
 		)
 ) );
 ?>

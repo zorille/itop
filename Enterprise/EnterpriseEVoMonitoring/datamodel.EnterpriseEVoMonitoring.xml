@@ -1,0 +1,1503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0">
+    <classes>
+		<class id="EVOBaseMonitoring">
+			<parent>BaseMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>true</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evobasemonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field>finalclass</db_final_class_field>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<style>
+				  <icon>images/monitoring.jpg</icon>
+				</style>
+				<display_template />
+				<reconciliation />
+			</properties>
+			<fields>
+				<field id="etiquettes" xsi:type="AttributeText" _delta="define">
+					<sql>etiquettes</sql>
+					<default_value />
+					<is_null_allowed>true</is_null_allowed>
+				</field>
+				<field id="monitoring_box_id" xsi:type="AttributeExternalKey" _delta="define">
+					<sql>monitoring_box_id</sql>
+					<target_class>VirtualMachine</target_class>
+					<is_null_allowed>true</is_null_allowed>
+					<on_target_delete>DEL_MANUAL</on_target_delete>
+					<allow_target_creation>false</allow_target_creation>
+				</field>
+				<field id="monitoring_box_name"	xsi:type="AttributeExternalField" _delta="define">
+					<extkey_attcode>monitoring_box_id</extkey_attcode>
+					<target_attcode>name</target_attcode>
+				</field>
+			</fields>
+			<methods/>
+			<presentation>
+				<list _delta="merge">
+					<items _delta="merge">
+						<item id="monitoring_box_id" _delta="define">
+							<rank>60</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVOControlMonitoring">
+			<parent>EVOBaseMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>true</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evocontrolmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field>finalclass</db_final_class_field>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<style>
+				  <icon>images/monitoring.jpg</icon>
+				</style>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="controle_id" xsi:type="AttributeExternalKey">
+					<sql>controle_id</sql>
+					<target_class>MonitoringModele</target_class>
+					<filter><![CDATA[SELECT MonitoringModele WHERE name IN ('Ping','Ping_System','Device not pingable')]]></filter>
+					<is_null_allowed>false</is_null_allowed>
+					<on_target_delete>DEL_MANUAL</on_target_delete>
+				</field>
+				<field id="controle_name" xsi:type="AttributeExternalField">
+					<extkey_attcode>controle_id</extkey_attcode>
+					<target_attcode>name</target_attcode>
+				</field>
+				<field id="seuil_control_alerte" xsi:type="AttributeInteger">
+					<sql>seuil_control_alerte</sql>
+					<default_value>5</default_value>
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+				<field id="seuil_control_critique" xsi:type="AttributeInteger">
+					<sql>seuil_control_critique</sql>
+					<default_value>8</default_value>
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+			</fields>
+			<methods />
+			<presentation />
+		</class>
+		<class id="EVOAppsMonitoring">
+			<parent>EVOBaseMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evoappsmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/appsmonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation />
+			</properties>
+			<fields>
+				<field id="monitoring_host_id" xsi:type="AttributeExternalKey">
+					<sql>monitoring_host_id</sql>
+					<target_class>BaseMonitoring</target_class>
+					<!-- <filter><![CDATA[SELECT BaseMonitoring WHERE functionalci_id=:this->functionalci_id]]></filter> 
+						<dependencies> <attribute id="functionalci_id" /> </dependencies> -->
+					<is_null_allowed>false</is_null_allowed>
+					<on_target_delete>DEL_MANUAL</on_target_delete>
+				</field>
+				<field id="monitoring_host_name" xsi:type="AttributeExternalField">
+					<extkey_attcode>monitoring_host_id</extkey_attcode>
+					<target_attcode>name</target_attcode>
+				</field>
+				<field id="monitoring_apps_standard_account" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_apps_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="service_params" xsi:type="AttributeText">
+					<sql>service_params</sql>
+					<default_value />
+					<is_null_allowed>true</is_null_allowed>
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+									</items>
+								</item>
+
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:AppsMonitoring:modele">
+									<rank>20</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+										<item id="monitoring_host_id">
+											<rank>20</rank>
+										</item>
+										<item id="monitoring_apps_standard_account">
+											<rank>30</rank>
+										</item>
+										<item id="service_params">
+											<rank>40</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVOFacilitiesMonitoring">
+			<parent>EVOControlMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>facilitiesmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/facilitiesmonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="category" xsi:type="AttributeString">
+					<sql>category</sql>
+					<default_value />
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+				<field id="monitoring_host_standard_account"
+					xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_snmp" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_snmp</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_collecte_elect" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_collecte_elect</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<!-- <field id="modele_collect_id" xsi:type="AttributeExternalKey"> -->
+				<!-- <sql>modele_collect_id</sql> -->
+				<!-- <target_class>MonitoringModele</target_class> -->
+				<!-- <filter><![CDATA[SELECT MonitoringModele WHERE name LIKE '%-PDU-ENERGIE']]></filter> -->
+				<!-- <is_null_allowed>true</is_null_allowed> -->
+				<!-- <on_target_delete>DEL_MANUAL</on_target_delete> -->
+				<!-- </field> -->
+				<!-- <field id="modele_collecte_name" -->
+				<!-- xsi:type="AttributeExternalField"> -->
+				<!-- <extkey_attcode>modele_collect_id</extkey_attcode> -->
+				<!-- <target_attcode>name</target_attcode> -->
+				<!-- </field> -->
+				<field id="appsmonitoring_list" xsi:type="AttributeLinkedSet">
+					<linked_class>AppsMonitoring</linked_class>
+					<ext_key_to_me>monitoring_host_id</ext_key_to_me>
+					<edit_mode>add_only</edit_mode>
+					<count_min>0</count_min>
+					<count_max>0</count_max>
+					<duplicates />
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="appsmonitoring_list">
+							<rank>10</rank>
+						</item>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_url">
+											<rank>55</rank>
+										</item>
+										<item id="category">
+											<rank>60</rank>
+										</item>
+										<item id="monitoring_box_id">
+											<rank>70</rank>
+										</item>
+										<item id="etiquettes">
+											<rank>80</rank>
+										</item>
+									</items>
+								</item>
+								<item id="fieldset:ControlMonitoring:control">
+									<rank>20</rank>
+									<items>
+										<item id="controle_id">
+											<rank>10</rank>
+										</item>
+										<item id="seuil_control_alerte">
+											<rank>20</rank>
+										</item>
+										<item id="seuil_control_critique">
+											<rank>30</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:FacilitiesMonitoring:modelehost">
+									<rank>10</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+										<item id="monitoring_host_snmp">
+											<rank>20</rank>
+										</item>
+										<item id="monitoring_host_standard_account">
+											<rank>30</rank>
+										</item>
+									</items>
+								</item>
+								<item id="fieldset:FacilitiesMonitoring:collectelect">
+									<rank>20</rank>
+									<items>
+										<item id="monitoring_collecte_elect">
+											<rank>10</rank>
+										</item>
+										<!-- <item id="modele_collect_id"> -->
+										<!-- <rank>20</rank> -->
+										<!-- </item> -->
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVONetworkMonitoring">
+			<parent>EVOControlMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evonetworkmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/networkmonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="category" xsi:type="AttributeString">
+					<sql>category</sql>
+					<default_value />
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+				<field id="monitoring_host_standard_account"
+					xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_snmp" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_snmp</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_ssh" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_ssh</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="appsmonitoring_list" xsi:type="AttributeLinkedSet">
+					<linked_class>AppsMonitoring</linked_class>
+					<ext_key_to_me>monitoring_host_id</ext_key_to_me>
+					<edit_mode>add_only</edit_mode>
+					<count_min>0</count_min>
+					<count_max>0</count_max>
+					<duplicates />
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="appsmonitoring_list">
+							<rank>10</rank>
+						</item>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_url">
+											<rank>55</rank>
+										</item>
+										<item id="category">
+											<rank>60</rank>
+										</item>
+										<item id="monitoring_box_id">
+											<rank>70</rank>
+										</item>
+										<item id="etiquettes">
+											<rank>80</rank>
+										</item>
+									</items>
+								</item>
+								<item id="fieldset:ControlMonitoring:control">
+									<rank>20</rank>
+									<items>
+										<item id="controle_id">
+											<rank>10</rank>
+										</item>
+										<item id="seuil_control_alerte">
+											<rank>20</rank>
+										</item>
+										<item id="seuil_control_critique">
+											<rank>30</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:NetworkMonitoring:modelehost">
+									<rank>10</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+										<item id="monitoring_host_snmp">
+											<rank>20</rank>
+										</item>
+										<item id="monitoring_host_ssh">
+											<rank>30</rank>
+										</item>
+										<item id="monitoring_host_standard_account">
+											<rank>40</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVOOSMonitoring">
+			<parent>EVOControlMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evoosmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/osmonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="category" xsi:type="AttributeString">
+					<sql>category</sql>
+					<default_value />
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+				<field id="monitoring_host_standard_account"
+					xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_snmp" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_snmp</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_wmi" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_wmi</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_ssh" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_ssh</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_api" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_api</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="appsmonitoring_list" xsi:type="AttributeLinkedSet">
+					<linked_class>AppsMonitoring</linked_class>
+					<ext_key_to_me>monitoring_host_id</ext_key_to_me>
+					<edit_mode>add_only</edit_mode>
+					<count_min>0</count_min>
+					<count_max>0</count_max>
+					<duplicates />
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="appsmonitoring_list">
+							<rank>10</rank>
+						</item>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_url">
+											<rank>55</rank>
+										</item>
+										<item id="category">
+											<rank>60</rank>
+										</item>
+										<item id="monitoring_box_id">
+											<rank>70</rank>
+										</item>
+										<item id="etiquettes">
+											<rank>80</rank>
+										</item>
+									</items>
+								</item>
+								<item id="fieldset:ControlMonitoring:control">
+									<rank>20</rank>
+									<items>
+										<item id="controle_id">
+											<rank>10</rank>
+										</item>
+										<item id="seuil_control_alerte">
+											<rank>20</rank>
+										</item>
+										<item id="seuil_control_critique">
+											<rank>30</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:OSMonitoring:modelehost">
+									<rank>10</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+										<item id="monitoring_host_snmp">
+											<rank>20</rank>
+										</item>
+										<item id="monitoring_host_api">
+											<rank>30</rank>
+										</item>
+										<item id="monitoring_host_ssh">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_host_wmi">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_host_standard_account">
+											<rank>60</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVOServerMonitoring">
+			<parent>EVOControlMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evoservermonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/servermonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="category" xsi:type="AttributeString">
+					<sql>category</sql>
+					<default_value />
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+				<field id="monitoring_host_standard_account"
+					xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_snmp" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_snmp</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_idrac" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_idrac</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_ssh" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_ssh</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="monitoring_host_ipmi" xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_host_ipmi</sql>
+					<default_value>no</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="appsmonitoring_list" xsi:type="AttributeLinkedSet">
+					<linked_class>AppsMonitoring</linked_class>
+					<ext_key_to_me>monitoring_host_id</ext_key_to_me>
+					<edit_mode>add_only</edit_mode>
+					<count_min>0</count_min>
+					<count_max>0</count_max>
+					<duplicates />
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="appsmonitoring_list">
+							<rank>10</rank>
+						</item>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_url">
+											<rank>55</rank>
+										</item>
+										<item id="category">
+											<rank>60</rank>
+										</item>
+										<item id="monitoring_box_id">
+											<rank>70</rank>
+										</item>
+										<item id="etiquettes">
+											<rank>80</rank>
+										</item>
+									</items>
+								</item>
+								<item id="fieldset:ControlMonitoring:control">
+									<rank>20</rank>
+									<items>
+										<item id="controle_id">
+											<rank>10</rank>
+										</item>
+										<item id="seuil_control_alerte">
+											<rank>20</rank>
+										</item>
+										<item id="seuil_control_critique">
+											<rank>30</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:ServerMonitoring:modelehost">
+									<rank>10</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+										<item id="monitoring_host_snmp">
+											<rank>20</rank>
+										</item>
+										<item id="monitoring_host_ssh">
+											<rank>30</rank>
+										</item>
+										<item id="monitoring_host_idrac">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_host_ipmi">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_host_standard_account">
+											<rank>60</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+						<item id="controle_id">
+							<rank>60</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+		<class id="EVOVMMonitoring">
+			<parent>EVOBaseMonitoring</parent>
+			<properties>
+				<category>bizmodel,searchable</category>
+				<abstract>false</abstract>
+				<key_type>autoincrement</key_type>
+				<db_table>evovmmonitoring</db_table>
+				<db_key_field>id</db_key_field>
+				<db_final_class_field />
+				<style>
+				  <icon>images/vmmonitoring.png</icon>
+				</style>
+				<naming>
+					<attributes>
+						<attribute id="name" />
+						<!--<attribute id="functionalci_name" />-->
+					</attributes>
+				</naming>
+				<display_template />
+				<reconciliation>
+					<attributes>
+						<attribute id="name" />
+					</attributes>
+				</reconciliation>
+			</properties>
+			<fields>
+				<field id="category" xsi:type="AttributeString">
+					<sql>category</sql>
+					<default_value />
+					<is_null_allowed>false</is_null_allowed>
+				</field>
+<!-- 				Trop de class imbriquee avec functionalCI <field id="vcenter_id" xsi:type="AttributeExternalKey"> -->
+<!-- 					<sql>vcenter_id</sql> -->
+<!-- 					<filter><![CDATA[SELECT VCenter WHERE finalclass IN ('VCenter')]]></filter> -->
+<!-- 					<target_class>VCenter</target_class> -->
+<!-- 					<is_null_allowed>true</is_null_allowed> -->
+<!-- 					<on_target_delete>DEL_MANUAL</on_target_delete> -->
+<!-- 				</field> -->
+<!-- 				<field id="vcenter_name" xsi:type="AttributeExternalField"> -->
+<!-- 					<extkey_attcode>vcenter_id</extkey_attcode> -->
+<!-- 					<target_attcode>name</target_attcode> -->
+<!-- 				</field> -->
+				<field id="modele_vmwaretools_id"
+					xsi:type="AttributeExternalKey">
+					<sql>modele_vmwaretools_id</sql>
+					<target_class>MonitoringModele</target_class>
+					<filter><![CDATA[SELECT MonitoringModele WHERE name LIKE '%vmwaretools%']]></filter>
+					<is_null_allowed>true</is_null_allowed>
+					<on_target_delete>DEL_MANUAL</on_target_delete>
+				</field>
+				<field id="modele_vmwaretools_name"
+					xsi:type="AttributeExternalField">
+					<extkey_attcode>modele_vmwaretools_id</extkey_attcode>
+					<target_attcode>name</target_attcode>
+				</field>
+				<field id="monitoring_virtu_standard_account"
+					xsi:type="AttributeEnum">
+					<values>
+						<value id="yes"><code>yes</code></value>
+						<value id="no"><code>no</code></value>
+					</values>
+					<sql>monitoring_virtu_standard_account</sql>
+					<default_value>yes</default_value>
+					<is_null_allowed>true</is_null_allowed>
+					<display_style>radio_horizontal</display_style>
+				</field>
+				<field id="appsmonitoring_list" xsi:type="AttributeLinkedSet">
+					<linked_class>AppsMonitoring</linked_class>
+					<ext_key_to_me>monitoring_host_id</ext_key_to_me>
+					<edit_mode>add_only</edit_mode>
+					<count_min>0</count_min>
+					<count_max>0</count_max>
+					<duplicates />
+				</field>
+			</fields>
+			<methods />
+			<presentation>
+				<details>
+					<items>
+						<item id="appsmonitoring_list">
+							<rank>10</rank>
+						</item>
+						<item id="col:col1">
+							<rank>40</rank>
+							<items>
+								<item id="fieldset:BaseMonitoring:baseinfo">
+									<rank>10</rank>
+									<items>
+										<item id="name">
+											<rank>10</rank>
+										</item>
+										<item id="org_id">
+											<rank>20</rank>
+										</item>
+										<item id="organization_uniq_id">
+											<rank>20</rank>
+										</item>
+										<item id="status">
+											<rank>30</rank>
+										</item>
+										<item id="functionalci_id">
+											<rank>40</rank>
+										</item>
+										<item id="monitoring_id">
+											<rank>50</rank>
+										</item>
+										<item id="monitoring_url">
+											<rank>55</rank>
+										</item>
+										<item id="category">
+											<rank>60</rank>
+										</item>
+										<item id="monitoring_box_id">
+											<rank>70</rank>
+										</item>
+										<item id="etiquettes">
+											<rank>80</rank>
+										</item>
+									</items>
+								</item>
+
+							</items>
+						</item>
+						<item id="col:col2">
+							<rank>50</rank>
+							<items>
+								<item id="fieldset:VMMonitoring:modelevirtu">
+									<rank>20</rank>
+									<items>
+										<item id="modele_id">
+											<rank>10</rank>
+										</item>
+<!-- 										<item id="vcenter_id"> -->
+<!-- 											<rank>20</rank> -->
+<!-- 										</item> -->
+										<item id="modele_vmwaretools_id">
+											<rank>30</rank>
+										</item>
+										<item id="monitoring_virtu_standard_account">
+											<rank>40</rank>
+										</item>
+									</items>
+								</item>
+							</items>
+						</item>
+					</items>
+				</details>
+				<default_search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</default_search>
+				<search>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</search>
+				<list>
+					<items>
+						<item id="name">
+							<rank>10</rank>
+						</item>
+						<item id="functionalci_id">
+							<rank>15</rank>
+						</item>
+						<item id="org_id">
+							<rank>20</rank>
+						</item>
+						<item id="status">
+							<rank>30</rank>
+						</item>
+						<item id="modele_id">
+							<rank>50</rank>
+						</item>
+					</items>
+				</list>
+			</presentation>
+		</class>
+    </classes>
+    <menus>
+		<menu id="ConfigManagementOverview" xsi:type="DashboardMenuNode" _delta="must_exist">
+			<definition>
+				<cells>
+					<cell id="Monitoring" _delta="define_if_not_exists">
+						<dashlets>
+							<dashlet id="CUSTOM_Monitoring_1" xsi:type="DashletHeaderStatic">
+								<rank>0</rank>
+								<title>Menu:Monitoring</title>
+								<icon>EnterpriseEVoMonitoring/images/appsmonitoring.png</icon>
+							 </dashlet>
+							<dashlet id="CUSTOM_Monitoring_2" xsi:type="DashletBadge" _delta="define">
+								<rank>1</rank>
+								<class>EVOAppsMonitoring</class>
+							</dashlet>
+							<dashlet id="CUSTOM_Monitoring_3" xsi:type="DashletBadge" _delta="define">
+								<rank>2</rank>
+								<class>EVOVMMonitoring</class>
+							</dashlet>
+							<dashlet id="CUSTOM_Monitoring_4" xsi:type="DashletBadge" _delta="define">
+								<rank>3</rank>
+								<class>EVOOSMonitoring</class>
+							</dashlet>
+							<dashlet id="CUSTOM_Monitoring_5" xsi:type="DashletBadge" _delta="define">
+								<rank>4</rank>
+								<class>EVOServerMonitoring</class>
+							</dashlet>
+							<dashlet id="CUSTOM_Monitoring_6" xsi:type="DashletBadge" _delta="define">
+								<rank>5</rank>
+								<class>EVONetworkMonitoring</class>
+							</dashlet>
+							<dashlet id="CUSTOM_Monitoring_7" xsi:type="DashletBadge" _delta="define">
+								<rank>6</rank>
+								<class>EVOFacilitiesMonitoring</class>
+							</dashlet>
+						</dashlets>
+					</cell>
+				</cells>
+			</definition>
+		</menu>
+	</menus>
+	<user_rights>
+		<groups>
+			<group id="lnkMonitoring" _delta="must_exist">
+				<classes>
+					<class id="EVOBaseMonitoring"  _delta="define"/>
+					<class id="EVOControlMonitoring"  _delta="define"/>
+					<class id="EVOAppsMonitoring"  _delta="define"/>
+					<class id="EVOVMMonitoring"  _delta="define"/>
+					<class id="EVOOSMonitoring"  _delta="define"/>
+					<class id="EVOServerMonitoring"  _delta="define"/>
+					<class id="EVONetworkMonitoring"  _delta="define"/>
+					<class id="EVOFacilitiesMonitoring"  _delta="define"/>
+				</classes>
+			</group>
+		</groups>
+	</user_rights>
+</itop_design>

@@ -4,7 +4,7 @@
   <menus/>
   <user_rights>
      <profiles>
-      <profile id="50" _delta="define">
+      <profile id="100" _delta="define">
         <name>User Request Approver</name>
         <description>Users with this profile are allowed to approved User Request/Helpdesk requests</description>
         <groups>

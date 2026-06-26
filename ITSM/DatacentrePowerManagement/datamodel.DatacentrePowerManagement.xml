@@ -281,6 +281,8 @@
             <code><![CDATA[	public function EvtSetInitialAttributesFlagsRack(Combodo\iTop\Service\Events\EventData $oEventData)
 	{
 	    $this->AddInitialAttributeFlags('location_id', OPT_ATT_MANDATORY);
+		$this->AddInitialAttributeFlags('power_contracted_usage', OPT_ATT_READONLY);
+		$this->AddInitialAttributeFlags('power_installed_usage', OPT_ATT_READONLY);
 	}]]></code>
           </method>
         <method id="EvtSetAttributesFlagsRack">
@@ -301,6 +303,8 @@
 		// The target state in which to evaluate the flags
 		// $oEventData->Get('target_state') returns an array
 		$this->AddAttributeFlags('location_id', OPT_ATT_MANDATORY);
+		$this->AddAttributeFlags('power_contracted_usage', OPT_ATT_READONLY);
+		$this->AddAttributeFlags('power_installed_usage', OPT_ATT_READONLY);
 	
 	}]]></code>
           </method>
@@ -440,12 +444,18 @@
             <code><![CDATA[	public function ComputeCustomerContractInstalledPower()
 	{
 		// Put your code here, call parent::ComputeCustomerContractInstalledPower(...); if needed
-		$icontracted_power=$this->CalculatePowerData('contracted_power');
+		try {
+    		$icontracted_power=$this->CalculatePowerData('contracted_power');
 		
-		IssueLog::Debug("Customer contract Name: ".$this->Get('name')." New Installed Value: ".$icontracted_power, 'Delta XML');
-		$this->Set('installed_power',$icontracted_power);
-		$this->CalculatePowerReadingUsage();
-		$this->DBUpdate();
+			IssueLog::Debug("Customer contract Name: ".$this->Get('name')." New Installed Value: ".$icontracted_power, 'Delta XML');
+			$this->Set('installed_power',$icontracted_power);
+			$this->CalculatePowerReadingUsage();
+    		
+            $this->AllowWrite();
+    		$this->DBUpdate();
+        }
+        finally {
+        }
 	}]]></code>
           </method>
         <method id="ComputeCustomerContractPowerReadingValue">
@@ -459,16 +469,21 @@
             <code><![CDATA[	public function ComputeCustomerContractPowerReadingValue()
 	{
 		/// Put your code here, call parent::ComputeCustomerContractPowerReadingValue(...); if needed
-		$icontracted_power=$this->CalculatePowerData('power_reading_value');
+		try {
+			$icontracted_power=$this->CalculatePowerData('power_reading_value');
 		
-		IssueLog::Debug("Customer Contract Name: ".$this->Get('name')." New Installed Value: ".$icontracted_power, 'Delta XML');
-		$this->Set('power_reading_value',$icontracted_power);
-		$this->CalculatePowerReadingUsage();
-		
-		$oDate = new DateTime();
-	    $sDate=$oDate->format('Y-m-d');
-		$this->Set('power_reading_date',$sDate);
-		$this->DBUpdate();
+			IssueLog::Debug("Customer Contract Name: ".$this->Get('name')." New Installed Value: ".$icontracted_power, 'Delta XML');
+			$this->Set('power_reading_value',$icontracted_power);
+			$this->CalculatePowerReadingUsage();
+			
+			$oDate = new DateTime();
+			$sDate=$oDate->format('Y-m-d');
+			$this->Set('power_reading_date',$sDate);
+            $this->AllowWrite();
+    		$this->DBUpdate();
+        }
+        finally {
+        }
 	}]]></code>
           </method>
         <method id="CalculatePowerData">
@@ -728,12 +743,18 @@
             <code><![CDATA[	public function ComputeLocationContractedPower()
 	{
 		// Put your code here, call parent::ComputeLocationContractedPower(...); if needed
-		$icontracted_power=$this->CalculatePowerData('contracted_power');
+		try {
+    		$icontracted_power=$this->CalculatePowerData('contracted_power');
 	    
-		IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
-		$this->Set('contracted_power',$icontracted_power);
-		$this->CalculatePowerReadingUsage();
-		$this->DBUpdate();
+			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
+			$this->Set('contracted_power',$icontracted_power);
+			$this->CalculatePowerReadingUsage();
+    		
+            $this->AllowWrite();
+    		$this->DBUpdate();
+        }
+        finally {
+        }
 	}]]></code>
           </method>
         <method id="ComputeLocationPowerReadingValue">
@@ -747,15 +768,21 @@
             <code><![CDATA[	public function ComputeLocationPowerReadingValue()
 	{
 		// Put your code here, call parent::ComputeLocationPowerReadingValue(...); if needed
-		$icontracted_power=$this->CalculatePowerData('power_reading_value');
-		IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
-		$this->Set('power_reading_value',$icontracted_power);
-		$this->CalculatePowerReadingUsage();
-		
-		$oDate = new DateTime();
-	    $sDate=$oDate->format('Y-m-d');
-		$this->Set('power_reading_date',$sDate);
-		$this->DBUpdate();
+		try {
+    		$icontracted_power=$this->CalculatePowerData('power_reading_value');
+			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
+			$this->Set('power_reading_value',$icontracted_power);
+			$this->CalculatePowerReadingUsage();
+			
+			$oDate = new DateTime();
+			$sDate=$oDate->format('Y-m-d');
+			$this->Set('power_reading_date',$sDate);
+    		
+            $this->AllowWrite();
+    		$this->DBUpdate();
+        }
+        finally {
+        }
 	}]]></code>
           </method>
         <method id="CalculatePowerData">
