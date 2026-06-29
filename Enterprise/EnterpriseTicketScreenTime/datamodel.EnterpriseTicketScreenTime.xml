@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<itop_design xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0">
+  <classes>
+    <class id="TicketScreenTime" _delta="define">
+      <parent>cmdbAbstractObject</parent>
+      <properties>
+        <category>bizmodel,searchable</category>
+        <abstract>false</abstract>
+        <key_type>autoincrement</key_type>
+        <db_table>ticket_screen_time</db_table>
+        <db_key_field>id</db_key_field>
+        <db_final_class_field>finalclass</db_final_class_field>
+        <naming>
+          <format>%1$s / %2$s</format>
+          <attributes>
+            <attribute id="ticket_ref"/>
+            <attribute id="user_login"/>
+          </attributes>
+        </naming>
+        <display_template/>
+        <style>
+          <icon>images/horloge.png</icon>
+        </style>
+        <reconciliation>
+          <attributes>
+            <attribute id="ticket_id"/>
+            <attribute id="user_id"/>
+          </attributes>
+        </reconciliation>
+        <uniqueness_rules>
+          <rule id="no_duplicate">
+            <attributes>
+              <attribute id="ticket_id"/>
+			  <attribute id="user_id"/>
+            </attributes>
+          </rule>
+        </uniqueness_rules>
+      </properties>
+      <fields>
+        <field id="ticket_id" xsi:type="AttributeExternalKey" >
+          <sql>ticket_id</sql>
+          <target_class>Ticket</target_class>
+          <is_null_allowed>false</is_null_allowed>
+          <on_target_delete>DEL_MANUAL</on_target_delete>
+        </field>
+        <field id="ticket_ref" xsi:type="AttributeExternalField" >
+          <extkey_attcode>ticket_id</extkey_attcode>
+          <target_attcode>ref</target_attcode>
+        </field>
+        <field id="user_id" xsi:type="AttributeExternalKey" >
+          <sql>user_id</sql>
+          <target_class>User</target_class>
+          <is_null_allowed>false</is_null_allowed>
+          <on_target_delete>DEL_MANUAL</on_target_delete>
+        </field>
+        <field id="user_login" xsi:type="AttributeExternalField" >
+          <extkey_attcode>user_id</extkey_attcode>
+          <target_attcode>login</target_attcode>
+        </field>
+        <field id="seconds" xsi:type="AttributeInteger" >
+          <sql>seconds</sql>
+          <default_value>0</default_value>
+          <is_null_allowed>false</is_null_allowed>
+        </field>
+        <field id="last_update" xsi:type="AttributeDateTime" >
+          <sql>last_update</sql>
+          <default_value/>
+          <is_null_allowed>true</is_null_allowed>
+        </field>
+      </fields>
+	  <presentation>
+        <details>
+          <items>
+			<item id="ticket_id">
+				<rank>10</rank>
+			</item>
+			<item id="user_id">
+				<rank>20</rank>
+			</item>
+			<item id="seconds">
+				<rank>30</rank>
+			</item>
+			<item id="last_update">
+				<rank>40</rank>
+			</item>
+          </items>
+        </details>
+		<search>
+          <items>
+            <item id="ticket_id">
+              <rank>20</rank>
+            </item>
+			<item id="user_id">
+              <rank>20</rank>
+            </item>
+          </items>
+        </search>
+        <list>
+          <items>
+            <item id="ticket_id">
+              <rank>20</rank>
+            </item>
+			<item id="user_id">
+              <rank>20</rank>
+            </item>
+          </items>
+        </list>
+      </presentation>
+	  <methods/>
+    </class>
+  </classes>
+  <menus>
+		<menu id="ConfigManagementOverview" xsi:type="DashboardMenuNode" _delta="must_exist">
+			<definition>
+				<cells>
+					<cell id="6" _delta="define_if_not_exists">
+						<dashlets>
+							<dashlet id="CUSTOM_TicketScreenTime_1" xsi:type="DashletBadge" _delta="define">
+								<rank>15</rank>
+								<class>TicketScreenTime</class>
+							</dashlet>
+						</dashlets>
+					</cell>
+				</cells>
+			</definition>
+		</menu>
+	</menus>
+	<user_rights>
+		<groups>
+			<group id="GRPTicketScreenTime" _delta="define">
+				<classes>
+					<class id="TicketScreenTime" />
+				</classes>
+			</group>
+		</groups>
+		<profiles>
+			<profile id="3" _delta="must_exist">
+				<groups _delta="merge">
+					<group id="GRPTicketScreenTime" _delta="define">
+						<actions>
+							<action id="action:read">allow</action>
+							<action id="action:bulk read">allow</action>
+							<action id="action:write">allow</action>
+							<action id="action:bulk write">allow</action>
+							<action id="action:delete">allow</action>
+						</actions>
+					</group>
+				</groups>
+			</profile>
+		</profiles>
+	</user_rights>
+</itop_design>
+

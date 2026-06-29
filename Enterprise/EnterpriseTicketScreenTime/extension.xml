@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension format="1.0">
+  <extension_code>EnterpriseTicketScreenTime</extension_code>
+  <company>MonCTO</company>
+  <author><![CDATA[Vargas Damien]]></author>
+  <label><![CDATA[Ticket screen time tracker]]></label>
+  <description><![CDATA[Tracks active screen time spent by connected users on Ticket objects.]]></description>
+  <version>1.0.1</version>
+  <release_date>2026-06-27</release_date>
+  <version_description><![CDATA[Declare iTop 3.2.0 minimum compatibility and add extension metadata.]]></version_description>
+  <itop_version_min>3.2.0</itop_version_min>
+  <status>production</status>
+  <mandatory>false</mandatory>
+</extension>
+
