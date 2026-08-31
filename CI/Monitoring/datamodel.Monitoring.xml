@@ -228,35 +228,31 @@
 				</field>
 			</fields>
 			<methods>
-				<method id="PrefillCreationForm">
-					<comment>/**
-						*
-						* @author Damien Vargas
-						* @return bool Return true on
-						success or false to prevent the transition to happen
-						*/
-					</comment>
-					<static>false</static>
-					<access>public</access>
-					<code><![CDATA[
-					public function PrefillCreationForm(&$aContextParam)
-					{
-						if (empty($this->Get('monitoring_url')))
-						{
-							$sMonitoringURL = MetaModel::GetModuleSetting ( 'Monitoring','monitoring_url','' );
-							$sHostURL = $sMonitoringURL;
-							$this->Set('monitoring_url', $sHostURL);
-						}
-						parent::PrefillCreationForm($aContextParam);
-					}
-					]]></code>
-					<arguments>
-						<argument id="1">
-							<mandatory>false</mandatory>
-							<type>attcode</type>
-						</argument>
-					</arguments>
-				</method>
+			 <method id="EvtDisplayObjectDetailsBaseMonitoring">
+				<comment>/**
+							*
+							* @author Damien Vargas
+							* @return bool Return true on
+							success or false to prevent the transition to happen
+							*/
+						</comment>
+				<static>false</static>
+				<access>public</access>
+				<code><![CDATA[
+							  public function EvtDisplayObjectDetailsBaseMonitoring(Combodo\iTop\Service\Events\EventData $oEventData)
+							  {
+								$sHostURL = $this->UrlConstructor();
+								$this->Set('monitoring_url', $sHostURL);
+								return;
+							  }
+							  ]]></code>
+				<arguments>
+				  <argument id="1">
+					<mandatory>false</mandatory>
+					<type>attcode</type>
+				  </argument>
+				</arguments>
+			  </method>
 				<method id="DisplayBareRelations">
 					<static>false</static>
 					<access>public</access>
@@ -273,18 +269,10 @@
 					return;
 				}
 
-				$sUrl = trim((string) $this->Get('monitoring_url'));
+				$sUrl = $this->UrlConstructor();
 
 				if ($sUrl === '') {
 					return;
-				}
-				
-				$sMonitId = trim((string) $this->Get('monitoring_id'));
-				if ($sMonitId !== '') {
-					$sHostTag = MetaModel::GetModuleSetting ( 'Monitoring','host_url_param','' );
-					if(strpos($sHostTag,'example-special-url-hostid') === false) {
-						$sUrl .= $sHostTag.$sMonitId;
-					}
 				}
 
 				$oPage->SetCurrentTab(Dict::S('Monitoring:tab'));
@@ -292,21 +280,112 @@
 					$oPage->p('URL invalide ou non autorisée.');
 					return;
 				}
-				
+
 				$sUrlEscaped = utils::EscapeHtml($sUrl);
+				$sIframeId = 'monitoring_iframe_'.mt_rand();
+				$sJsCallId = 'js_call_'.mt_rand();
+				$sDetailUrl = trim((string) $this->Get('monitoring_detail_url')).$this->Get('monitoring_id');
+				
 
 				$oPage->Add("
 					<div style=\"height:80vh; width:100%;\">
 						<iframe
+							id=\"$sIframeId\"
 							src=\"$sUrlEscaped\"
 							style=\"width:100%; height:100%; border:0;\"
 							loading=\"lazy\"
-							referrerpolicy=\"no-referrer\">
+							referrerpolicy=\"no-referrer\"
+							onload=\"monitoringIframeLoaded('$sIframeId', '$sJsCallId')\">
 						</iframe>
+						<div id=\"$sJsCallId\" style=\"margin-top: 10px; padding: 8px; background-color: #f5f5f5; border-radius: 4px;\"></div>
 					</div>
+
+					<script type=\"text/javascript\">
+						function monitoringIframeLoaded(iframeId, resultDivId) {
+							// Appel JS en arrière-plan avec les en-têtes adaptés
+							fetch('$sDetailUrl', {
+								method: 'GET',
+								credentials: 'include',  // Transmet les cookies (_BEAMER_*, PHPSESSID)
+								headers: {
+									'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+									'Accept-Encoding':	'gzip, deflate, br, zstd' ,
+									'Accept-Language': 'fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7',
+									'Cache-Control': 'no-cache',
+									'Connection': 'keep-alive' ,
+									'Pragma': 'no-cache',
+									'Priority': 'u=4'
+								}
+							})
+							.then(response => {
+								if (!response.ok) {
+									throw new Error('Erreur réseau: ' + response.status);
+								}
+								return response.text(); // Récupère le contenu brut (text/plain)
+							})
+							.then(data => {
+								document.getElementById(resultDivId).innerHTML = data;
+							})
+							.catch(error => {
+								document.getElementById(resultDivId).innerHTML = '<strong style=\"color:red;\">Erreur appel monitoring:</strong> ' + error.message;
+								console.error('Erreur:', error);
+							});
+						}
+					</script>
 				");
 			}]]></code>
 			  </method>
+			  <method id="PrefillCreationForm">
+					<comment>/**
+						*
+						* @author Damien Vargas
+						* @return bool Return true on
+						success or false to prevent the transition to happen
+						*/
+					</comment>
+					<static>false</static>
+					<access>public</access>
+					<code><![CDATA[
+					public function PrefillCreationForm(&$aContextParam)
+					{
+						$sMonitoringURL = MetaModel::GetModuleSetting ( 'Monitoring','monitoring_url','' );
+						$this->Set('monitoring_url', $sMonitoringURL);
+						parent::PrefillCreationForm($aContextParam);
+					}
+					]]></code>
+					<arguments>
+						<argument id="1">
+							<mandatory>false</mandatory>
+							<type>attcode</type>
+						</argument>
+					</arguments>
+				</method>
+					<method id="UrlConstructor">
+							<comment>	/**
+				 *
+				 * @author d.vargas@mon-cto.pro
+				 */</comment>
+							<static>false</static>
+							<access>public</access>
+							<type>Custom</type>
+							<code><![CDATA[	public function UrlConstructor()
+				{
+					// Put your code here, call parent::ComputeContractedPower(...); if needed
+					$sUrl = trim((string) $this->Get('monitoring_url'));
+
+					if ($sUrl === '') {
+						return '';
+					}
+					
+					$sMonitId = trim((string) $this->Get('monitoring_id'));
+					if ($sMonitId !== '') {
+						$sHostTag = MetaModel::GetModuleSetting ( 'Monitoring','host_url_param','' );
+						if(strpos($sHostTag,'example-special-url-hostid') === false ) {
+							$sUrl .= $sHostTag.$sMonitId;
+						}
+					}
+					return $sUrl;
+				}]]></code>
+				</method>
 			</methods>
 			<presentation>
 				<list>
@@ -329,6 +408,13 @@
 					</items>
 				</list>
 			</presentation>
+			<event_listeners>
+			  <event_listener id="EVENT_DISPLAY_OBJECT_DETAILS">
+				<event>EVENT_DISPLAY_OBJECT_DETAILS</event>
+				<callback>EvtBeforeWriteMonitoringUrl</callback>
+				<rank>0</rank>
+			  </event_listener>
+			</event_listeners>
 		</class>
 		<class id="FunctionalCI" _delta="merge">
 			<fields>

@@ -40,6 +40,47 @@
 					<extkey_attcode>customer_id</extkey_attcode>
 					<target_attcode>name</target_attcode>
 				</field>
+				<field id="sales_status" xsi:type="AttributeEnum" _delta="define">
+				  <sql>sales_status</sql>
+				  <values>
+					<value id="available">Disponible</value>
+					  <!--<code>available</code>
+					  <rank>10</rank>
+					  <style _delta="define">
+						<main_color>#80ff80</main_color>
+						<complementary_color>#000000</complementary_color>
+						<decoration_classes/>
+					  </style>
+					</value>-->
+					<value id="reserved">Reservé</value>
+					  <!--<code>reserved</code>
+					  <rank>20</rank>
+					  <style _delta="define">
+						<main_color>#ff9933</main_color>
+						<complementary_color>#000000</complementary_color>
+						<decoration_classes/>
+					  </style>
+					</value>-->
+					<value id="occupy">Occupé</value>
+					  <!--<code>occupy</code>
+					  <rank>30</rank>
+					  <style _delta="define">
+						<main_color>#ff4242</main_color>
+						<complementary_color>#000000</complementary_color>
+						<decoration_classes/>
+					  </style>
+					</value>-->
+				  </values>
+				  <sort_type>rank</sort_type>
+				  <default_value>Disponible</default_value>
+				  <is_null_allowed>false</is_null_allowed>
+				  <display_style/>
+				  <dependencies>
+					<attribute id="customer_id"/>
+					<attribute id="status"/>
+				  </dependencies>
+				  <tracking_level>all</tracking_level>
+				</field>
 				<field id="pdus_list" xsi:type="AttributeLinkedSet"	_delta="define">
 					<linked_class>PDU</linked_class>
 					<ext_key_to_me>rack_id</ext_key_to_me>
@@ -74,6 +115,9 @@
 						<item id="pod_id" _delta="define">
 							<rank>16</rank>
 						</item>
+						<item id="sales_status">
+						  <rank>60</rank>
+						</item>
 						<item id="pdus_list" _delta="define">
 							<rank>195</rank>
 						</item>
@@ -93,6 +137,9 @@
 						<item id="pod_id" _delta="define">
 							<rank>13</rank>
 						</item>
+						<item id="sales_status">
+						  <rank>14</rank>
+						</item>
 					</items>
 				</default_search>
 				<search _delta="merge">
@@ -102,6 +149,9 @@
 						</item>
 						<item id="pod_id" _delta="define">
 							<rank>13</rank>
+						</item>
+						<item id="sales_status">
+						  <rank>14</rank>
 						</item>
 					</items>
 				</search>
@@ -113,9 +163,47 @@
 						<item id="pod_id" _delta="define">
 							<rank>13</rank>
 						</item>
+						<item id="sales_status">
+						  <rank>14</rank>
+						</item>
 					</items>
 				</list>
 			</presentation>
+			<methods>
+				<method id="EvtComputeValuesRackSalesStatus" _delta="define">
+				  <comment>     /**
+				 * Event Listener for EVENT_DB_COMPUTE_VALUES
+				 * An object needs to be recomputed after changes
+				 *
+				 * @param  Combodo\iTop\Service\Events\EventData $oEventData Event data object
+				 *
+				 * @author damien.vargas@nlighten.com
+				 */</comment>
+				  <static>false</static>
+				  <access>public</access>
+				  <type>EventListener</type>
+				  <code><![CDATA[       public function EvtComputeValuesRackSalesStatus(Combodo\iTop\Service\Events\EventData $oEventData)
+				{
+					if($this->Get('status')=='obsolete') {
+						$this->Set('sales_status', 'Disponible');
+					}
+					if($this->Get('customer_id')=='' || $this->Get('customer_id')==0) {
+						$this->Set('sales_status', 'Disponible');
+					} else {
+						if($this->Get('sales_status')=='Disponible') {
+							$this->Set('sales_status', 'Occupé');
+						}
+					}
+				}]]></code>
+				</method>
+			</methods>
+			<event_listeners>
+				<event_listener id="EVENT_DB_COMPUTE_VALUES_ERU" _delta="define">
+				  <event>EVENT_DB_COMPUTE_VALUES</event>
+				  <callback>EvtComputeValuesRackSalesStatus</callback>
+				  <rank>0</rank>
+				</event_listener>
+			</event_listeners>
 		</class>
 		<class id="PDU" _delta="merge">
 			<properties _delta="merge">

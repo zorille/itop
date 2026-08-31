@@ -27,6 +27,20 @@
 						<attribute id="location_id" />
 					</attributes>
 				</reconciliation>
+				<uniqueness_rules>
+				  <rule id="name">
+					<disabled>true</disabled>
+				  </rule>
+				  <rule id="footprint">
+					<attributes>
+					  <attribute id="name"/>
+					  <attribute id="location_id"/>
+					</attributes>
+					<filter><![CDATA[]]></filter>
+					<disabled>false</disabled>
+					<is_blocking>true</is_blocking>
+				  </rule>
+				</uniqueness_rules>
 			</properties>
 			<fields>
 				<field id="length" xsi:type="AttributeInteger">
@@ -426,7 +440,7 @@
 			</properties>
 			<fields>
 				<field id="powerA_id" xsi:type="AttributeExternalKey" _delta="define">
-					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id = :this->location_id AND finalclass IN ('PowerSource','PowerTransform','UPS','PowerSourceInverter','PowerGeneralBoard','PowerDistributionUnit')]]></filter>
+					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id IN ( SELECT Location AS root JOIN Location AS child ON child.parent_id BELOW root.id WHERE child.id= :this->location_id ) AND finalclass IN ('PowerSource','PowerTransform','UPS','PowerSourceInverter','PowerGeneralBoard','PowerDistributionUnit')]]></filter>
 					<dependencies>
 						<attribute id="location_id" />
 					</dependencies>
@@ -441,7 +455,7 @@
 					<target_attcode>name</target_attcode>
 				</field>
 				<field id="powerB_id" xsi:type="AttributeExternalKey" _delta="define">
-					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id = :this->location_id AND finalclass IN ('PowerSource','PowerTransform','UPS','PowerSourceInverter','PowerGeneralBoard','PowerDistributionUnit')]]></filter>
+					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id IN ( SELECT Location AS root JOIN Location AS child ON child.parent_id BELOW root.id WHERE child.id= :this->location_id ) AND finalclass IN ('PowerSource','PowerTransform','UPS','PowerSourceInverter','PowerGeneralBoard','PowerDistributionUnit')]]></filter>
 					<dependencies>
 						<attribute id="location_id" />
 					</dependencies>
@@ -538,7 +552,7 @@
 						<item id="fieldset:Server:power">
 							<rank>20</rank>
 							<items>
-								<item id="powerstart_id">
+								<item id="powerA_id">
 									<rank>10</rank>
 								</item>
 								<item id="powerB_id">
@@ -2360,7 +2374,8 @@
 			<fields>
 				<field id="powerstart_id" xsi:type="AttributeExternalKey" _delta="define">
 					<sql>powerstart_id</sql>
-					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id = :this->location_id]]></filter>
+					<!--<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id = :this->location_id]]></filter>-->
+					<filter><![CDATA[SELECT PowerConnection WHERE id != :this->id AND location_id IN ( SELECT Location AS root JOIN Location AS child ON child.parent_id BELOW root.id WHERE child.id= :this->location_id )]]></filter>
 					<dependencies>
 						<attribute id="location_id" />
 					</dependencies>
@@ -3166,6 +3181,7 @@
 			<fields>
 				<field id="footprint_id" xsi:type="AttributeExternalKey" _delta="define">
 					<sql>footprint_id</sql>
+					<filter><![CDATA[SELECT FootPrint WHERE location_id = :this->location_id]]></filter>
 					<target_class>FootPrint</target_class>
 					<is_null_allowed>true</is_null_allowed>
 					<on_target_delete>DEL_MANUAL</on_target_delete>
@@ -3185,6 +3201,16 @@
 					</items>
 				</details>
 			</presentation>
+			<!--<relations _delta="merge">
+				<relation id="impacts">
+				  <neighbours>
+					<neighbour id="footprint">
+					  <attribute>footprint_id</attribute>
+					  <direction>both</direction>
+					</neighbour>
+				  </neighbours>
+				</relation>
+			</relations>-->
 		</class>
 	</classes>
 	<menus>

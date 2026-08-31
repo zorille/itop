@@ -167,6 +167,26 @@
 		    $oLocation->ComputeLocationPowerReadingValue();
 		    
 		}
+		
+		//Special for Customer Rack in Datacenter
+		$sOQL = "SELECT Location WHERE org_id = :customer_id AND locationtype_id_friendlyname='Datacenter'";
+		$oSearch=DBObjectSearch::FromOQL($sOQL);
+		$oSearch->AllowAllData();
+		$oConnectionSet = new DBObjectSet($oSearch,
+			array(),
+			array(
+				'customer_id' => $this->Get('customer_id')
+			)
+		);
+		while($oLocation = $oConnectionSet->Fetch()){
+		    IssueLog::Debug("Rack: Calculate Power Values Loc for Customer Location ".$oLocation->Get("name"), 'Delta XML');
+		    //contracted_power
+		    $oLocation->ComputeLocationContractedPower($this->Get('customer_id'));
+		    
+		    //power_reading_value
+		    $oLocation->ComputeLocationPowerReadingValue($this->Get('customer_id'));
+		    
+		}
 		return true;
 	}]]></code>
         </method>
@@ -511,13 +531,13 @@
 		//On ajoute tous
 		while($oRack = $oConnectionSet->Fetch()){
 		    //If contracted_power is empty, we set at 0
-		    $iRackPowerValue=$oRack->Get($sPowerValue);
+		    $iRackPowerValue=$oRack->Get($sPowerReading);
 		    if ($iRackPowerValue=='' || $iRackPowerValue<0) {
 		        $iRackPowerValue=0;
 		    }
 		    $iTotalPower+=$iRackPowerValue;
 		}
-		//IssueLog::Debug("Calculated Power: " .$sPowerValue." Total Power: ".$iTotalPower, 'Delta XML');
+		//IssueLog::Debug("Calculated Power: " .$sPowerReading." Total Power: ".$iTotalPower, 'Delta XML');
 		return $iTotalPower;
 	}]]></code>
           </method>
@@ -740,11 +760,15 @@
             <static>false</static>
             <access>public</access>
             <type>Custom</type>
-            <code><![CDATA[	public function ComputeLocationContractedPower()
+            <code><![CDATA[	public function ComputeLocationContractedPower($for_customer=false)
 	{
 		// Put your code here, call parent::ComputeLocationContractedPower(...); if needed
 		try {
-    		$icontracted_power=$this->CalculatePowerData('contracted_power');
+    		if($for_customer===false)
+				$icontracted_power=$this->CalculatePowerData('contracted_power');
+			else
+				$icontracted_power=$this->CalculatePowerDataForCustomer('contracted_power',$for_customer);
+				
 	    
 			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
 			$this->Set('contracted_power',$icontracted_power);
@@ -765,11 +789,15 @@
             <static>false</static>
             <access>public</access>
             <type>Custom</type>
-            <code><![CDATA[	public function ComputeLocationPowerReadingValue()
+            <code><![CDATA[	public function ComputeLocationPowerReadingValue($for_customer=false)
 	{
 		// Put your code here, call parent::ComputeLocationPowerReadingValue(...); if needed
 		try {
-    		$icontracted_power=$this->CalculatePowerData('power_reading_value');
+			if($for_customer===false)
+				$icontracted_power=$this->CalculatePowerData('power_reading_value');
+			else
+				$icontracted_power=$this->CalculatePowerDataForCustomer('power_reading_value',$for_customer);
+			
 			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
 			$this->Set('power_reading_value',$icontracted_power);
 			$this->CalculatePowerReadingUsage();
@@ -804,6 +832,40 @@
 			array(),
 			array(
 				'location_id' => $this->GetKey()
+			)
+		);
+		$icontracted_power=0;
+		//On ajoute tous
+		while($oRack = $oConnectionSet->Fetch()){
+		    //If contracted_power is empty, we set at 0
+		    $iRackPowerValue=$oRack->Get($sPowerReading);
+		    if ($iRackPowerValue=='' || $iRackPowerValue<0) {
+		        $iRackPowerValue=0;
+		    }
+		    $icontracted_power+=$iRackPowerValue;
+		}
+		return $icontracted_power;
+	}]]></code>
+          </method>
+        <method id="CalculatePowerDataForCustomer">
+            <comment>	/**
+	 *
+	 * @author d.vargas@mon-cto.pro
+	 */</comment>
+            <static>false</static>
+            <access>public</access>
+            <type>Custom</type>
+            <code><![CDATA[	public function CalculatePowerDataForCustomer($sPowerReading,$for_customer)
+	{
+		IssueLog::Debug("Location Power data from Rack: Name: ".$this->Get('name'), 'Delta XML');
+		$sOQL = "SELECT Rack AS R JOIN Location AS root ON R.location_id=root.id JOIN Location AS child ON child.parent_id ABOVE root.id WHERE child.id= :location_id AND R.status='production' AND R.customer_id=:customer_id";
+		$oSearch=DBObjectSearch::FromOQL($sOQL);
+		$oSearch->AllowAllData();
+		$oConnectionSet = new DBObjectSet($oSearch,
+			array(),
+			array(
+				'location_id' => $this->Get('parent_id'),
+				'customer_id' => $for_customer,
 			)
 		);
 		$icontracted_power=0;

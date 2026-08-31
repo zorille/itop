@@ -216,11 +216,11 @@
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_601" xsi:type="DashletBadge">
 					<rank>1</rank>
-					<class>FacilitiesMonitoring</class>
+					<class>EVOFacilitiesMonitoring</class>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_602" xsi:type="DashletBadge">
 					<rank>2</rank>
-					<class>AppsMonitoring</class>
+					<class>EVOAppsMonitoring</class>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_603" xsi:type="DashletBadge">
 					<rank>3</rank>

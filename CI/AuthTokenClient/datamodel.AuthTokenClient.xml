@@ -191,9 +191,16 @@
 				
 				$url=$this->Get('base_url')."/servicenav/auth/token";
 				$oOrmEncryptedPwd = $this->Get('password');
+				$sUsername = $this->Get('username');
+				
+				if(empty($url) || empty($sUsername) || empty($oOrmEncryptedPwd)) {
+					return;
+				}
+				
+			
 				$sRealDecodedPassword = $oOrmEncryptedPwd->GetPassword();
 				$post_data = [
-					'username' => $this->Get('username'),
+					'username' => $sUsername,
 					'password' => $sRealDecodedPassword,
 				];
 				
@@ -229,7 +236,7 @@
 				return;
         }]]></code>
           </method>
-		  <method id="ConnectUrl">
+		  <method id="CollectData">
             <comment>   /**
          *
          * @author d.vargas@mon-cto.pro
@@ -290,7 +297,7 @@
       <parent>Integrations</parent>
       <oql><![CDATA[SELECT AuthTokenClient]]></oql>
       <do_search>1</do_search>
-      <enable_admin_only>0</enable_admin_only>
+      <enable_admin_only>1</enable_admin_only>
       <enable_class>AuthTokenClient</enable_class>
       <enable_action>UR_ACTION_MODIFY</enable_action>
     </menu>
