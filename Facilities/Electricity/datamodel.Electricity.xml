@@ -2371,6 +2371,22 @@
 			</relations>
 		</class>
 		<class id="PowerConnection" _delta="must_exist">
+			<properties _delta="merge">
+				<uniqueness_rules>
+				  <rule id="name">
+					<disabled>true</disabled>
+				  </rule>
+				  <rule id="powerconnection">
+					<attributes>
+					  <attribute id="name"/>
+					  <attribute id="location_id"/>
+					</attributes>
+					<filter><![CDATA[]]></filter>
+					<disabled>false</disabled>
+					<is_blocking>true</is_blocking>
+				  </rule>
+				</uniqueness_rules>
+			</properties>
 			<fields>
 				<field id="powerstart_id" xsi:type="AttributeExternalKey" _delta="define">
 					<sql>powerstart_id</sql>
@@ -3178,6 +3194,22 @@
 			</presentation>
 		</class>
 		<class id="Rack" _delta="must_exist">
+			<properties _delta="merge">
+				<uniqueness_rules>
+				  <rule id="name">
+					<disabled>true</disabled>
+				  </rule>
+				  <rule id="rack">
+					<attributes>
+					  <attribute id="name"/>
+					  <attribute id="location_id"/>
+					</attributes>
+					<filter><![CDATA[]]></filter>
+					<disabled>false</disabled>
+					<is_blocking>true</is_blocking>
+				  </rule>
+				</uniqueness_rules>
+			</properties>
 			<fields>
 				<field id="footprint_id" xsi:type="AttributeExternalKey" _delta="define">
 					<sql>footprint_id</sql>
