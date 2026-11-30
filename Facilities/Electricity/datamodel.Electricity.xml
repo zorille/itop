@@ -196,6 +196,7 @@
 				<db_final_class_field />
 				<naming>
 					<attributes>
+						<attribute id="location_name" />
 						<attribute id="name" />
 					</attributes>
 				</naming>
@@ -312,6 +313,9 @@
 					</item>
 					<item id="type_phase">
 						<rank>56</rank>
+					</item>
+					<item id="location_id">
+						<rank>60</rank>
 					</item>
 				  </items>
 				</summary>
@@ -523,9 +527,9 @@
 								<item id="facilities_id">
 									<rank>15</rank>
 								</item>
-								<item id="fqdn" _delta="if_exists">
+								<!--<item id="fqdn" _delta="if_exists">
 									<rank>15</rank>
-								</item>
+								</item>-->
 								<item id="org_id">
 									<rank>20</rank>
 								</item>
@@ -566,9 +570,9 @@
 						<item id="fieldset:Server:moreinfo">
 							<rank>30</rank>
 							<items>
-								<item id="needmonitoring" _delta="if_exists">
+								<!--<item id="needmonitoring" _delta="if_exists">
 									<rank>55</rank>
-								</item>
+								</item>-->
 								<item id="asset_number">
 									<rank>90</rank>
 								</item>
@@ -619,9 +623,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -711,6 +715,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -1247,9 +1264,9 @@
 						<item id="facilities_id">
 							<rank>15</rank>
 						</item>
-						<item id="fqdn" _delta="if_exists">
+						<!--<item id="fqdn" _delta="if_exists">
 							<rank>15</rank>
-						</item>
+						</item>-->
 						<item id="org_id">
 							<rank>20</rank>
 						</item>
@@ -1265,9 +1282,9 @@
 						<item id="powerstart_id">
 							<rank>52</rank>
 						</item>
-						<item id="needmonitoring" _delta="if_exists">
+						<!--<item id="needmonitoring" _delta="if_exists">
 							<rank>55</rank>
-						</item>
+						</item>-->
 						<item id="brand_id">
 							<rank>60</rank>
 						</item>
@@ -1316,9 +1333,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -1423,6 +1440,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -1494,9 +1524,9 @@
 						<item id="facilities_id">
 							<rank>15</rank>
 						</item>
-						<item id="fqdn" _delta="if_exists">
+						<!--<item id="fqdn" _delta="if_exists">
 							<rank>15</rank>
-						</item>
+						</item>-->
 						<item id="org_id">
 							<rank>20</rank>
 						</item>
@@ -1509,9 +1539,9 @@
 						<item id="location_id">
 							<rank>50</rank>
 						</item>
-						<item id="needmonitoring" _delta="if_exists">
+						<!--<item id="needmonitoring" _delta="if_exists">
 							<rank>55</rank>
-						</item>
+						</item>-->
 						<item id="brand_id">
 							<rank>60</rank>
 						</item>
@@ -1560,9 +1590,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -1625,6 +1655,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -1683,9 +1726,9 @@
 						<item id="facilities_id">
 							<rank>15</rank>
 						</item>
-						<item id="fqdn" _delta="if_exists">
+						<!--<item id="fqdn" _delta="if_exists">
 							<rank>15</rank>
-						</item>
+						</item>-->
 						<item id="org_id">
 							<rank>20</rank>
 						</item>
@@ -1698,9 +1741,9 @@
 						<item id="location_id">
 							<rank>50</rank>
 						</item>
-						<item id="needmonitoring" _delta="if_exists">
+						<!--<item id="needmonitoring" _delta="if_exists">
 							<rank>55</rank>
-						</item>
+						</item>-->
 						<item id="brand_id">
 							<rank>60</rank>
 						</item>
@@ -1752,9 +1795,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -1859,6 +1902,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -2117,6 +2173,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -2176,9 +2245,9 @@
 						<item id="facilities_id">
 							<rank>15</rank>
 						</item>
-						<item id="fqdn" _delta="if_exists">
+						<!--<item id="fqdn" _delta="if_exists">
 							<rank>15</rank>
-						</item>
+						</item>-->
 						<item id="org_id">
 							<rank>20</rank>
 						</item>
@@ -2191,9 +2260,9 @@
 						<item id="location_id">
 							<rank>50</rank>
 						</item>
-						<item id="needmonitoring" _delta="if_exists">
+						<!--<item id="needmonitoring" _delta="if_exists">
 							<rank>55</rank>
-						</item>
+						</item>-->
 						<item id="brand_id">
 							<rank>60</rank>
 						</item>
@@ -2248,9 +2317,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -2355,6 +2424,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -2489,9 +2571,9 @@
 						<item id="facilities_id">
 							<rank>15</rank>
 						</item>
-						<item id="fqdn" _delta="if_exists">
+						<!--<item id="fqdn" _delta="if_exists">
 							<rank>15</rank>
-						</item>
+						</item>-->
 						<item id="org_id">
 							<rank>20</rank>
 						</item>
@@ -2504,9 +2586,9 @@
 						<item id="location_id">
 							<rank>50</rank>
 						</item>
-						<item id="needmonitoring" _delta="if_exists">
+						<!--<item id="needmonitoring" _delta="if_exists">
 							<rank>55</rank>
-						</item>
+						</item>-->
 						<item id="brand_id">
 							<rank>60</rank>
 						</item>
@@ -2555,9 +2637,9 @@
 						<item id="overview" _delta="if_exists">
 							<rank>1</rank>
 						</item>
-						<item id="monitoring_list" _delta="if_exists">
+						<!--<item id="monitoring_list" _delta="if_exists">
 							<rank>300</rank>
-						</item>
+						</item>-->
 					</items>
 				</details>
 				<default_search _delta="define">
@@ -2662,6 +2744,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -2722,6 +2817,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations _delta="merge">
 				<relation id="impacts">
@@ -2899,6 +3007,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
@@ -3095,6 +3216,19 @@
 						</item>
 					</items>
 				</list>
+				<summary>
+				  <items>
+					<item id="name">
+					  <rank>10</rank>
+					</item>
+					<item id="status">
+					  <rank>20</rank>
+					</item>
+					<item id="location_id">
+						<rank>30</rank>
+					</item>
+				  </items>
+				</summary>
 			</presentation>
 			<relations>
 				<relation id="impacts">
