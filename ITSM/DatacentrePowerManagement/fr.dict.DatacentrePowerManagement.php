@@ -1,6 +1,7 @@
 <?php
 
 Dict::Add('FR FR', 'French', 'Français', array(
+	'PowerManagement' => 'Alimentation électrique',
 	'Class:Rack/Attribute:contracted_power' => 'Puissance contractuelle (kVA)',
 	'Class:Rack/Attribute:contracted_power+' => 'Déclaration manuelle. Puissance contractuelle vendue au client.',
 	'Class:Rack/Attribute:installed_power' => 'Puissance installée (kVA)',

@@ -1,6 +1,7 @@
 <?php
 
 Dict::Add('EN US', 'English', 'English', array(
+	'PowerManagement' => 'Power Management',
 	'Class:Rack/Attribute:contracted_power' => 'Customer contracted power (kVA)',
 	'Class:Rack/Attribute:contracted_power+' => 'Customer contracted power on this Rack.',
 	'Class:Rack/Attribute:installed_power' => 'Rack Installed power (kVA)',

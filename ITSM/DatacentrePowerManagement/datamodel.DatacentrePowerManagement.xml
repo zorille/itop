@@ -169,23 +169,27 @@
 		}
 		
 		//Special for Customer Rack in Datacenter
-		$sOQL = "SELECT Location WHERE org_id = :customer_id AND locationtype_id_friendlyname='Datacenter'";
-		$oSearch=DBObjectSearch::FromOQL($sOQL);
-		$oSearch->AllowAllData();
-		$oConnectionSet = new DBObjectSet($oSearch,
-			array(),
-			array(
-				'customer_id' => $this->Get('customer_id')
-			)
-		);
-		while($oLocation = $oConnectionSet->Fetch()){
-		    IssueLog::Debug("Rack: Calculate Power Values Loc for Customer Location ".$oLocation->Get("name"), 'Delta XML');
-		    //contracted_power
-		    $oLocation->ComputeLocationContractedPower($this->Get('customer_id'));
-		    
-		    //power_reading_value
-		    $oLocation->ComputeLocationPowerReadingValue($this->Get('customer_id'));
-		    
+		if($this->Get('customer_id')!=$this->Get('org_id')){
+			$sOQL = "SELECT Location WHERE org_id = :customer_id AND locationtype_id_friendlyname='Datacenter'";
+			$oSearch=DBObjectSearch::FromOQL($sOQL);
+			$oSearch->AllowAllData();
+			$oConnectionSet = new DBObjectSet($oSearch,
+				array(),
+				array(
+					'customer_id' => $this->Get('customer_id')
+				)
+			);
+			while($oLocation = $oConnectionSet->Fetch()){
+				IssueLog::Debug("Rack: Calculate Power Values Loc for Customer Location ".$oLocation->Get("name"), 'Delta XML');
+				//contracted_power
+				$oLocation->ComputeLocationContractedPower($this->Get('customer_id'));
+				
+				//power_reading_value
+				$oLocation->ComputeLocationPowerReadingValue($this->Get('customer_id'));
+				
+			}
+		} else {
+			IssueLog::Debug("Rack: Customer = organisation : ".$this->Get('customer_id')."==".$this->Get('org_id'), 'Delta XML');
 		}
 		return true;
 	}]]></code>
@@ -330,41 +334,50 @@
           </method>
 	   </methods>
 	   <presentation>
-          <details _delta="merge">
-            <items>
-			  <item id="contracted_power">
-				<rank>100</rank>
-			  </item>
-			  <item id="installed_power">
-				<rank>120</rank>
-			  </item>
-			  <item id="power_reading_value">
-				<rank>130</rank>
-			  </item>
-			  <item id="power_reading_date">
-				<rank>140</rank>
-			  </item>
-			  <item id="power_contracted_usage">
-				<rank>150</rank>
-			  </item>
-			  <item id="power_installed_usage">
-				<rank>160</rank>
-			  </item>
-			</items>
-          </details>
-          <list _delta="merge">
-            <items>
-              <item id="contracted_power">
-                <rank>70</rank>
-              </item>
-              <item id="installed_power">
-                <rank>80</rank>
-              </item>
-              <item id="power_reading_value">
-                <rank>90</rank>
-              </item>
-            </items>
-          </list>
+	    <details _delta="merge">
+          <items>
+		    <item id="col:col2" _delta="merge">
+              <items>
+			    <item id="fieldset:PowerManagement" _delta="define">
+				  <items>
+				    <item id="contracted_power">
+					  <rank>10</rank>
+					</item>
+					<item id="installed_power">
+					  <rank>20</rank>
+					</item>
+					<item id="power_reading_value">
+					  <rank>30</rank>
+					</item>
+					<item id="power_reading_date">
+					  <rank>40</rank>
+					</item>
+					<item id="power_contracted_usage">
+					  <rank>50</rank>
+					</item>
+					<item id="power_installed_usage">
+					  <rank>60</rank>
+					</item>
+				  </items>
+                  <rank>30</rank>
+				</item>
+			  </items>
+			</item>
+		  </items>
+        </details>
+        <list _delta="merge">
+          <items>
+            <item id="contracted_power">
+              <rank>70</rank>
+            </item>
+            <item id="installed_power">
+              <rank>80</rank>
+            </item>
+            <item id="power_reading_value">
+              <rank>90</rank>
+            </item>
+          </items>
+        </list>
         </presentation>
         <event_listeners>
 		  <event_listener id="EVENT_DB_AFTER_WRITE">
@@ -639,28 +652,37 @@
         </method>
 	   </methods>
 	   <presentation>
-          <details _delta="merge">
-            <items>
-			  <item id="contracted_power">
-				<rank>100</rank>
-			  </item>
-			  <item id="installed_power">
-				<rank>120</rank>
-			  </item>
-			  <item id="power_reading_value">
-				<rank>130</rank>
-			  </item>
-			  <item id="power_reading_date">
-				<rank>140</rank>
-			  </item>
-			  <item id="power_contracted_usage">
-				<rank>150</rank>
-			  </item>
-			  <item id="power_installed_usage">
-				<rank>160</rank>
-			  </item>
-			</items>
-          </details>
+		  <details _delta="merge">
+			  <items>
+				<item id="col:col2" _delta="merge">
+				  <items>
+					<item id="fieldset:PowerManagement" _delta="define">
+					  <items>
+						<item id="contracted_power">
+						  <rank>10</rank>
+						</item>
+						<item id="installed_power">
+						  <rank>20</rank>
+						</item>
+						<item id="power_reading_value">
+						  <rank>30</rank>
+						</item>
+						<item id="power_reading_date">
+						  <rank>40</rank>
+						</item>
+						<item id="power_contracted_usage">
+						  <rank>50</rank>
+						</item>
+						<item id="power_installed_usage">
+						  <rank>60</rank>
+						</item>
+					  </items>
+					  <rank>30</rank>
+					</item>
+				  </items>
+				</item>
+			  </items>
+			</details>
           <list _delta="merge">
             <items>
               <item id="contracted_power">
@@ -764,13 +786,14 @@
 	{
 		// Put your code here, call parent::ComputeLocationContractedPower(...); if needed
 		try {
-    		if($for_customer===false)
+    		if($for_customer===false) {
 				$icontracted_power=$this->CalculatePowerData('contracted_power');
-			else
+				IssueLog::Debug("Location - CalculatePowerData - Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power." for contracted_power", 'Delta XML');
+			} else {
 				$icontracted_power=$this->CalculatePowerDataForCustomer('contracted_power',$for_customer);
-				
-	    
-			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
+				IssueLog::Debug("Location - CalculatePowerDataForCustomer - Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power." for contracted_power", 'Delta XML');
+			}
+			
 			$this->Set('contracted_power',$icontracted_power);
 			$this->CalculatePowerReadingUsage();
     		
@@ -793,12 +816,14 @@
 	{
 		// Put your code here, call parent::ComputeLocationPowerReadingValue(...); if needed
 		try {
-			if($for_customer===false)
+			if($for_customer===false) {
 				$icontracted_power=$this->CalculatePowerData('power_reading_value');
-			else
+				IssueLog::Debug("Location - CalculatePowerData - Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power." for power_reading_value", 'Delta XML');
+			} else {
 				$icontracted_power=$this->CalculatePowerDataForCustomer('power_reading_value',$for_customer);
+				IssueLog::Debug("Location - CalculatePowerDataForCustomer - Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power." for power_reading_value", 'Delta XML');
+			}
 			
-			IssueLog::Debug("Location Name: ".$this->Get('name')." New Calculated Value: ".$icontracted_power, 'Delta XML');
 			$this->Set('power_reading_value',$icontracted_power);
 			$this->CalculatePowerReadingUsage();
 			
@@ -841,7 +866,7 @@
 		    $iRackPowerValue=$oRack->Get($sPowerReading);
 		    if ($iRackPowerValue=='' || $iRackPowerValue<0) {
 		        $iRackPowerValue=0;
-		    }
+		    }IssueLog::Debug("Location CalculatePowerData from Rack Name: ".$oRack->Get('name')." = ".$iRackPowerValue." for ".$sPowerReading, 'Delta XML');
 		    $icontracted_power+=$iRackPowerValue;
 		}
 		return $icontracted_power;
@@ -980,27 +1005,36 @@
 	   </methods>
 	   <presentation>
           <details _delta="merge">
-            <items>
-			  <item id="contracted_power">
-				<rank>100</rank>
-			  </item>
-			  <item id="installed_power">
-				<rank>120</rank>
-			  </item>
-			  <item id="power_reading_value">
-				<rank>130</rank>
-			  </item>
-			  <item id="power_reading_date">
-				<rank>140</rank>
-			  </item>
-			  <item id="power_contracted_usage">
-				<rank>150</rank>
-			  </item>
-			  <item id="power_installed_usage">
-				<rank>160</rank>
-			  </item>
-			</items>
-          </details>
+			  <items>
+				<item id="col:col2" _delta="merge">
+				  <items>
+					<item id="fieldset:PowerManagement" _delta="define">
+					  <items>
+						<item id="contracted_power">
+						  <rank>10</rank>
+						</item>
+						<item id="installed_power">
+						  <rank>20</rank>
+						</item>
+						<item id="power_reading_value">
+						  <rank>30</rank>
+						</item>
+						<item id="power_reading_date">
+						  <rank>40</rank>
+						</item>
+						<item id="power_contracted_usage">
+						  <rank>50</rank>
+						</item>
+						<item id="power_installed_usage">
+						  <rank>60</rank>
+						</item>
+					  </items>
+					  <rank>30</rank>
+					</item>
+				  </items>
+				</item>
+			  </items>
+			</details>
           <list _delta="merge">
             <items>
               <item id="contracted_power">

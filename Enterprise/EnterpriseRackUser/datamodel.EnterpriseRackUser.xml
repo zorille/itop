@@ -109,18 +109,27 @@
 			<presentation>
 				<details _delta="merge">
 					<items>
-						<item id="customer_id" _delta="define">
-							<rank>15</rank>
-						</item>
-						<item id="pod_id" _delta="define">
-							<rank>16</rank>
-						</item>
-						<item id="sales_status">
-						  <rank>60</rank>
+						<item id="col:col1" _delta="merge">
+						  <items>
+							<item id="fieldset:Server:baseinfo" _delta="merge">
+							  <items>
+								<item id="customer_id" _delta="define">
+									<rank>15</rank>
+								</item>
+								<item id="pod_id" _delta="define">
+									<rank>16</rank>
+								</item>
+								<item id="sales_status" _delta="define">
+								  <rank>60</rank>
+								</item>
+							  </items>
+							  <rank>10</rank>
+							</item>
+						  </items>
 						</item>
 						<item id="pdus_list" _delta="define">
-							<rank>195</rank>
-						</item>
+						  <rank>195</rank>
+					    </item>
 					</items>
 				</details>
 				<default_search _delta="define">
