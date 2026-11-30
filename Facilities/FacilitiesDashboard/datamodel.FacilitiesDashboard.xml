@@ -76,7 +76,7 @@
 				  <dashlet id="CUSTOM_FacilitiesDashboard_200" xsi:type="DashletHeaderStatic">
 					<rank>0</rank>
 					<title>Menu:HVAC</title>
-					<icon>HVAC/images/pompe.png</icon>
+					<icon>HVAC/images/chilledpump.png</icon>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_201" xsi:type="DashletBadge">
 					<rank>1</rank>
@@ -114,7 +114,7 @@
 				  <dashlet id="CUSTOM_FacilitiesDashboard_300" xsi:type="DashletHeaderStatic">
 					<rank>0</rank>
 					<title>Menu:Automation</title>
-					<icon>itop-config-mgmt/images/server.png</icon>
+					<icon>Automation/images/camera.jpg</icon>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_301" xsi:type="DashletBadge">
 					<rank>1</rank>
@@ -190,7 +190,7 @@
 				  <dashlet id="CUSTOM_FacilitiesDashboard_500" xsi:type="DashletHeaderStatic">
 					<rank>0</rank>
 					<title>Menu:Footprint</title>
-					<icon>itop-datacenter-mgmt/images/rack.png</icon>
+					<icon>Electricity/images/footprint.jpg</icon>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_501" xsi:type="DashletBadge">
 					<rank>1</rank>
@@ -211,23 +211,15 @@
 				<dashlets>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_600" xsi:type="DashletHeaderStatic">
 					<rank>0</rank>
-					<title>Menu:Monitoring</title>
-					<icon>Monitoring/images/monitoring.jpg</icon>
+					<title>Menu:ConfigManagement:Misc</title>
+					<icon>../images/icons/icons8-network.svg</icon>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_601" xsi:type="DashletBadge">
 					<rank>1</rank>
-					<class>EVOFacilitiesMonitoring</class>
+					<class>ApplicationSolution</class>
 				  </dashlet>
 				  <dashlet id="CUSTOM_FacilitiesDashboard_602" xsi:type="DashletBadge">
 					<rank>2</rank>
-					<class>EVOAppsMonitoring</class>
-				  </dashlet>
-				  <dashlet id="CUSTOM_FacilitiesDashboard_603" xsi:type="DashletBadge">
-					<rank>3</rank>
-					<class>ApplicationSolution</class>
-				  </dashlet>
-				  <dashlet id="CUSTOM_FacilitiesDashboard_604" xsi:type="DashletBadge">
-					<rank>4</rank>
 					<class>BusinessProcess</class>
 				  </dashlet>
 				</dashlets>
